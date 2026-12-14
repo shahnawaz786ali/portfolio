@@ -9,7 +9,7 @@ import { experienceEntries } from "@/data/experience";
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "6+ years of software development experience across backend, full-stack, and deployment work, plus 2 years in technical education, coding, robotics, and AI training.",
+    "8+ years building and deploying production software for business clients: backends, full-stack apps and infrastructure.",
   alternates: { canonical: "/experience" },
 };
 
@@ -18,11 +18,11 @@ export default function ExperiencePage() {
     <>
       <PageHero
         eyebrow="Experience"
-        title="A Professional Journey Across Two Disciplines"
-        description="Software development is the core of my career today, built on an earlier foundation in technical education."
+        title="8+ Years Building Production Software"
+        description="Backend systems, full-stack applications, and production deployments for real business clients."
       />
 
-      <section className="py-20 sm:py-28">
+      <section className="py-section">
         <Container>
           <div className="mx-auto max-w-3xl space-y-10">
             {experienceEntries.map((entry, i) => {
@@ -31,7 +31,7 @@ export default function ExperiencePage() {
                 <AnimatedSection key={entry.id} delay={i * 0.1}>
                   <div className="flex gap-5">
                     <div className="flex flex-col items-center">
-                      <div className="glass flex size-11 shrink-0 items-center justify-center rounded-full text-accent shadow-[var(--shadow-glow-purple)]">
+                      <div className="glass flex size-11 shrink-0 items-center justify-center rounded-full text-accent shadow-accent">
                         <Icon className="size-5" />
                       </div>
                       {i < experienceEntries.length - 1 ? (
@@ -40,7 +40,7 @@ export default function ExperiencePage() {
                     </div>
 
                     <div className="glow-border glass-panel flex-1 p-6 sm:p-7">
-                      <span className="gradient-text-brand font-mono text-xs font-semibold">{entry.period}</span>
+                      <span className="text-accent font-mono text-xs font-semibold">{entry.period}</span>
                       <h2 className="mt-1.5 text-xl font-semibold tracking-tight sm:text-2xl">
                         {entry.title}
                       </h2>

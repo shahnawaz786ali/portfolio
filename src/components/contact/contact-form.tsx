@@ -4,18 +4,18 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import { FloatingInput, FloatingTextarea } from "./floating-field";
+import { buttonBase, buttonVariants, buttonSizes } from "@/components/ui/button-styles";
+import { cn } from "@/lib/utils";
+import { siteConfig } from "@/lib/site";
 
-const projectTypes = [
-  "Web Application",
-  "SaaS Platform",
-  "Backend / API Development",
-  "Frontend Development",
-  "Deployment / DevOps",
-  "Existing Application Improvement",
-  "Other",
+const needs = [
+  "A new web app or SaaS product",
+  "An internal tool or dashboard",
+  "A backend or API",
+  "Fixes or features for an existing app",
+  "Deployment or DevOps help",
+  "Something else",
 ];
-
-const budgetRanges = ["Under $2,000", "$2,000 – $5,000", "$5,000 – $15,000", "$15,000+", "Not sure yet"];
 
 const selectClasses =
   "w-full rounded-xl border border-border bg-background/60 px-4 py-3.5 text-sm text-foreground outline-none transition-all duration-200 focus:border-accent focus:shadow-[0_0_0_4px_var(--accent-soft)]";
@@ -37,9 +37,7 @@ export function ContactForm() {
     const payload = {
       name: String(formData.get("name") || ""),
       email: String(formData.get("email") || ""),
-      company: String(formData.get("company") || ""),
       projectType: String(formData.get("projectType") || ""),
-      budget: String(formData.get("budget") || ""),
       message: String(formData.get("message") || ""),
     };
 
@@ -65,7 +63,7 @@ export function ContactForm() {
 
   return (
     <div className="glass-panel relative overflow-hidden p-6 sm:p-8">
-      <div className="ambient-glow -right-16 -top-16 size-64 bg-purple/20" aria-hidden />
+      <div className="ambient-glow -right-16 -top-16 size-64 bg-accent/20" aria-hidden />
       <AnimatePresence mode="wait">
         {status === "success" ? (
           <motion.div
@@ -84,7 +82,7 @@ export function ContactForm() {
             </motion.div>
             <h3 className="mt-5 text-xl font-semibold">Message Sent</h3>
             <p className="mt-2 max-w-sm text-sm text-muted">
-              Thanks for reaching out — I&apos;ll get back to you as soon as possible.
+              Thanks for reaching out. I&apos;ll reply {siteConfig.responseTime}.
             </p>
           </motion.div>
         ) : (
@@ -100,34 +98,17 @@ export function ContactForm() {
               <FloatingInput id="email" name="email" type="email" required />
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2">
-              <FloatingInput id="company" name="company" />
-              <div className="space-y-2">
-                <label htmlFor="projectType" className={labelClasses}>
-                  Project Type <span className="text-accent">*</span>
-                </label>
-                <select id="projectType" name="projectType" required defaultValue="" className={selectClasses}>
-                  <option value="" disabled>
-                    Select a project type
-                  </option>
-                  {projectTypes.map((type) => (
-                    <option key={type} value={type}>
-                      {type}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
             <div className="space-y-2">
-              <label htmlFor="budget" className={labelClasses}>
-                Budget Range <span className="text-muted font-normal">(optional)</span>
+              <label htmlFor="projectType" className={labelClasses}>
+                What do you need? <span className="text-accent">*</span>
               </label>
-              <select id="budget" name="budget" defaultValue="" className={selectClasses}>
-                <option value="">Prefer not to say</option>
-                {budgetRanges.map((range) => (
-                  <option key={range} value={range}>
-                    {range}
+              <select id="projectType" name="projectType" required defaultValue="" className={selectClasses}>
+                <option value="" disabled>
+                  Choose one
+                </option>
+                {needs.map((need) => (
+                  <option key={need} value={need}>
+                    {need}
                   </option>
                 ))}
               </select>
@@ -139,23 +120,22 @@ export function ContactForm() {
               <motion.div
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex items-start gap-2 rounded-xl border border-red-500/30 bg-red-500/5 px-4 py-3 text-sm text-red-500"
+                className="flex items-start gap-2 rounded-xl border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger"
               >
                 <AlertCircle className="mt-0.5 size-4 shrink-0" />
                 {errorMessage}
               </motion.div>
             ) : null}
 
-            <motion.button
+            <button
               type="submit"
               disabled={status === "loading"}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-purple via-blue to-purple bg-[length:200%_100%] px-6 py-3.5 text-sm font-medium text-accent-foreground shadow-[0_0_0_1px_rgba(255,255,255,0.08)] transition-shadow duration-300 hover:shadow-[var(--shadow-glow-purple)] disabled:opacity-60 sm:w-auto"
+              className={cn(buttonBase, buttonVariants.primary, buttonSizes.lg, "w-full sm:w-auto")}
             >
               {status === "loading" ? <Loader2 className="size-4 animate-spin" /> : null}
-              {status === "loading" ? "Sending..." : "Send Message"}
-            </motion.button>
+              {status === "loading" ? "Sending..." : "Send message"}
+            </button>
+            <p className="text-small text-muted">I reply {siteConfig.responseTime}.</p>
           </motion.form>
         )}
       </AnimatePresence>

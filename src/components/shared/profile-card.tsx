@@ -3,13 +3,13 @@
 import { useRef, type MouseEvent } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Code2, Cpu, Rocket, GraduationCap } from "lucide-react";
+import { Code2, Database, Rocket, Workflow } from "lucide-react";
 
 const badges = [
-  { icon: Code2, label: "Coding Education" },
-  { icon: Cpu, label: "Robotics" },
-  { icon: Rocket, label: "Artificial Intelligence" },
-  { icon: GraduationCap, label: "STEM Training" },
+  { icon: Code2, label: "REST API Design" },
+  { icon: Database, label: "Database Design" },
+  { icon: Workflow, label: "Background Processing" },
+  { icon: Rocket, label: "Cloud Deployment" },
 ];
 
 export function ProfileCard() {
@@ -38,8 +38,8 @@ export function ProfileCard() {
 
   return (
     <div className="relative mx-auto max-w-sm">
-      <div className="ambient-glow animate-pulse-glow -left-10 -top-10 size-64 bg-purple/30" aria-hidden />
-      <div className="ambient-glow -right-8 bottom-0 size-56 bg-blue/25" aria-hidden />
+      <div className="ambient-glow -left-10 -top-10 size-64 bg-accent/20" aria-hidden />
+      <div className="ambient-glow -right-8 bottom-0 size-56 bg-accent/10" aria-hidden />
 
       <motion.div
         ref={ref}
@@ -59,7 +59,7 @@ export function ProfileCard() {
             ),
           }}
         />
-        <div className="relative h-full w-full overflow-hidden rounded-[calc(var(--radius-lg)-6px)]">
+        <div className="relative h-full w-full overflow-hidden rounded-[calc(var(--radius-card)-6px)]">
           <Image
             src="/Image/profile.jpg"
             alt="Md Shahnawaz Ali"
@@ -76,7 +76,7 @@ export function ProfileCard() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="glass absolute -bottom-8 -right-4 w-56 rounded-2xl p-4 shadow-[var(--shadow-card)] sm:-right-10"
+        className="glass absolute -bottom-8 -right-4 w-56 rounded-2xl p-4 shadow-card sm:-right-10"
       >
         <p className="mb-2.5 text-xs font-medium uppercase tracking-wide text-muted">
           Also Experienced In

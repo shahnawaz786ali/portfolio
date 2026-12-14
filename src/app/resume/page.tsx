@@ -11,14 +11,14 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "Resume of Md Shahnawaz Ali — Senior Full-Stack Software Developer with 6+ years of experience in Python, Django, React, Next.js, and production deployment.",
+    "Background of Md Shahnawaz Ali, a freelance full-stack developer with 8+ years of experience in Python, Django, React, Next.js and production deployment.",
   alternates: { canonical: "/resume" },
 };
 
 export default function ResumePage() {
   return (
     <>
-      <PageHero eyebrow="Resume" title="Md Shahnawaz Ali" description="Senior Full-Stack Software Developer">
+      <PageHero eyebrow="Resume" title="Md Shahnawaz Ali" description={siteConfig.title}>
         <div className="mt-8 flex flex-wrap gap-3">
           <CTAButton
             href={`mailto:${siteConfig.email}?subject=Resume Request`}
@@ -39,14 +39,11 @@ export default function ResumePage() {
             <AnimatedSection>
               <h2 className="text-lg font-semibold uppercase tracking-wide text-muted">Summary</h2>
               <p className="mt-4 text-base leading-relaxed text-muted">
-                Full-Stack Software Developer with 6+ years of experience building scalable web
+                Full-Stack Software Developer with 8+ years of experience building scalable web
                 applications, backend systems, REST APIs, and business platforms. Experienced
                 across the complete software development lifecycle, including system
                 architecture, backend development, frontend development, database design,
-                asynchronous processing, cloud deployment, and production maintenance. Before
-                transitioning fully into software development, spent 2 years working in
-                technical education and STEM training, teaching Coding, Robotics, and
-                Artificial Intelligence to students across schools and colleges.
+                asynchronous processing, cloud deployment, and production maintenance.
               </p>
             </AnimatedSection>
 
@@ -88,8 +85,7 @@ export default function ResumePage() {
             <AnimatedSection>
               <h2 className="text-lg font-semibold uppercase tracking-wide text-muted">Contact</h2>
               <p className="mt-4 text-sm text-muted">
-                {siteConfig.email} · {siteConfig.phone} · Available for remote freelance and
-                full-time opportunities
+                {siteConfig.email} · {siteConfig.phone} · Available for freelance projects
               </p>
             </AnimatedSection>
           </div>

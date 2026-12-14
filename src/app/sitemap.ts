@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/experience",
     "/blog",
     "/contact",
-    "/resume",
   ].map((route) => ({
     url: `${siteConfig.url}${route}`,
     lastModified: new Date(),

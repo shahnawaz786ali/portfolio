@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
-import { ProjectCard } from "@/components/projects/project-card";
+import { ProjectShowcase } from "@/components/projects/project-showcase";
 import { FinalCTA } from "@/components/shared/final-cta";
-import { AnimatedStagger } from "@/components/shared/animated-section";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Case studies of software products I've designed and built end-to-end — a Learning Management System, HRMS platform, Enterprise License Management System, and a Community Platform.",
+    "Case studies of products I built end to end for clients: learning platforms, HR and employee workspaces, engineering tools and business websites.",
   alternates: { canonical: "/projects" },
 };
 
@@ -22,13 +21,13 @@ export default function ProjectsPage() {
         description="Products I've taken from requirements to production — covering backend architecture, REST APIs, frontend development, and deployment."
       />
 
-      <section className="py-20 sm:py-28">
+      <section className="py-section">
         <Container>
-          <AnimatedStagger className="grid gap-6 md:grid-cols-2">
-            {projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+          <div className="space-y-24 sm:space-y-32">
+            {projects.map((project, i) => (
+              <ProjectShowcase key={project.slug} project={project} index={i} headingLevel="h2" />
             ))}
-          </AnimatedStagger>
+          </div>
         </Container>
       </section>
 

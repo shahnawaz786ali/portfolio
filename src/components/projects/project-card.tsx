@@ -30,7 +30,7 @@ export function ProjectCard({ project }: { project: Project }) {
                 alt={`${project.title} preview`}
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                className="object-cover object-top transition-transform duration-200 group-hover:scale-105"
               />
             ) : (
               <div className="noise-fade grid-backdrop absolute inset-0 flex items-center justify-center text-xs text-muted">
@@ -80,7 +80,7 @@ export function ProjectCard({ project }: { project: Project }) {
               ) : (
                 <span />
               )}
-              <span className="flex items-center gap-1 text-xs font-medium text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <span className="flex items-center gap-1 text-xs font-medium text-accent opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                 View Case Study <ArrowUpRight className="size-3" />
               </span>
             </div>

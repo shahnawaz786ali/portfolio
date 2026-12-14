@@ -29,9 +29,7 @@ export async function deliverContactSubmission(data: ContactFormData) {
       text: [
         `Name: ${data.name}`,
         `Email: ${data.email}`,
-        data.company ? `Company: ${data.company}` : null,
-        `Project Type: ${data.projectType}`,
-        data.budget ? `Budget: ${data.budget}` : null,
+        `Needs: ${data.projectType}`,
         "",
         "Message:",
         data.message,

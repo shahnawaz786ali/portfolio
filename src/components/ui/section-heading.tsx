@@ -22,15 +22,15 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-accent">
+        <span className="inline-flex items-center gap-2 text-caption font-medium uppercase tracking-[0.2em] text-accent">
           {eyebrow}
         </span>
       ) : null}
-      <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-balance">
+      <h2 className="mt-3 text-h2 font-semibold text-balance">
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 text-base sm:text-lg text-muted leading-relaxed text-balance">
+        <p className="mt-4 text-body sm:text-lead text-muted text-balance">
           {description}
         </p>
       ) : null}

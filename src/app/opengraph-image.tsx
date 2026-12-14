@@ -17,7 +17,7 @@ export default function OpengraphImage() {
           padding: "80px",
           background: "#08090b",
           backgroundImage:
-            "radial-gradient(circle at 15% 15%, rgba(139,123,255,0.25), transparent 45%), radial-gradient(circle at 85% 0%, rgba(45,212,191,0.15), transparent 40%)",
+            "radial-gradient(circle at 15% 15%, rgba(139,123,255,0.25), transparent 45%)",
           fontFamily: "sans-serif",
         }}
       >
@@ -32,7 +32,7 @@ export default function OpengraphImage() {
             textTransform: "uppercase",
           }}
         >
-          Senior Full-Stack Software Developer
+          {siteConfig.title}
         </div>
         <div
           style={{
@@ -54,7 +54,7 @@ export default function OpengraphImage() {
             maxWidth: 900,
           }}
         >
-          I build scalable software products from idea to production.
+          {siteConfig.hero.headline}
         </div>
       </div>
     ),

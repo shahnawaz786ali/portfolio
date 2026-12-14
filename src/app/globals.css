@@ -3,49 +3,51 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ============================================================
-   DESIGN TOKENS
+   DESIGN TOKENS — the single source of truth.
+   Components use these through Tailwind utilities
+   (bg-accent, text-h2, py-section, rounded-card, shadow-card…),
+   never raw hex values.
    ============================================================ */
 
 :root {
-  /* Surfaces */
+  /* Neutrals */
   --background: #f7f7fb;
   --surface: #ffffff;
   --surface-hover: #f1f1f8;
   --foreground: #0a0a12;
-  --muted: #5c5d6e;
+  --muted: #5c5d6e;          /* 6.1:1 on background — AA body text */
   --border: #e3e3ee;
 
-  /* Brand accents */
-  --accent: #6d5bf5;
+  /* Brand — one accent. White on accent = 5.6:1 (AA) */
+  --accent: #5b4fe9;
+  --accent-hover: #4a3ed6;
   --accent-foreground: #ffffff;
-  --accent-soft: #ece9ff;
-  --purple: #8b5cf6;
-  --blue: #4f7dfb;
-  --pink: #ec4899;
-  --cyan: #22d3ee;
-  --teal: #0ea5a5;
+  --accent-soft: #ecebfd;
+
+  /* Feedback */
+  --danger: #dc2626;
+  --success: #16a34a;
+
+  /* Focus ring */
+  --ring: color-mix(in srgb, var(--accent) 55%, transparent);
 
   /* Glass */
   --glass-bg: rgba(255, 255, 255, 0.55);
   --glass-border: rgba(10, 10, 20, 0.08);
   --glass-blur: 18px;
 
-  /* Shadows */
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(20, 20, 40, 0.06);
   --shadow-card: 0 1px 2px rgba(20, 20, 40, 0.04), 0 12px 32px -12px rgba(20, 20, 40, 0.12);
-  --shadow-glow-purple: 0 0 0 1px rgba(139, 92, 246, 0.15), 0 8px 40px -8px rgba(139, 92, 246, 0.35);
-  --shadow-glow-blue: 0 0 0 1px rgba(79, 125, 251, 0.15), 0 8px 40px -8px rgba(79, 125, 251, 0.35);
+  --shadow-lg: 0 2px 4px rgba(20, 20, 40, 0.04), 0 24px 56px -16px rgba(20, 20, 40, 0.18);
+  --shadow-accent: 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent),
+    0 8px 32px -8px color-mix(in srgb, var(--accent) 35%, transparent);
 
-  /* Radii */
-  --radius-sm: 0.625rem;
-  --radius: 1rem;
-  --radius-lg: 1.5rem;
-  --radius-full: 999px;
-
-  /* Motion */
+  /* Motion — keep UI transitions within 150–300ms */
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-micro: 200ms;
-  --duration-card: 400ms;
-  --duration-section: 700ms;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
 }
 
 :root[data-theme="dark"] {
@@ -53,28 +55,30 @@
   --surface: #0c0e16;
   --surface-hover: #12141f;
   --foreground: #f5f5f8;
-  --muted: #9294a6;
+  --muted: #9294a6;          /* 7.0:1 on background */
   --border: #1d2030;
 
-  --accent: #a78bfa;
+  /* Dark text on accent = 6.1:1 (AA) */
+  --accent: #8b7bff;
+  --accent-hover: #a397ff;
   --accent-foreground: #08090f;
   --accent-soft: #1c1832;
-  --purple: #a78bfa;
-  --blue: #6d9bff;
-  --pink: #f472b6;
-  --cyan: #5eead4;
-  --teal: #2dd4bf;
+
+  --danger: #f87171;
+  --success: #4ade80;
 
   --glass-bg: rgba(18, 20, 32, 0.55);
   --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-blur: 18px;
 
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 20px 48px -16px rgba(0, 0, 0, 0.55);
-  --shadow-glow-purple: 0 0 0 1px rgba(167, 139, 250, 0.2), 0 8px 44px -6px rgba(167, 139, 250, 0.4);
-  --shadow-glow-blue: 0 0 0 1px rgba(109, 155, 255, 0.2), 0 8px 44px -6px rgba(109, 155, 255, 0.4);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 32px 64px -16px rgba(0, 0, 0, 0.65);
+  --shadow-accent: 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent),
+    0 8px 40px -6px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 @theme inline {
+  /* Color */
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
@@ -82,18 +86,63 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-soft: var(--accent-soft);
-  --color-purple: var(--purple);
-  --color-blue: var(--blue);
-  --color-pink: var(--pink);
-  --color-cyan: var(--cyan);
-  --color-teal: var(--teal);
-  --radius-default: var(--radius);
-  --radius-sm: var(--radius-sm);
-  --radius-lg: var(--radius-lg);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+
+  /* Font families — max two */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Elevation */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-card: var(--shadow-card);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-accent: var(--shadow-accent);
+}
+
+@theme {
+  /* Type scale (1.25 ratio; display/h1/h2 scale fluidly with the viewport) */
+  --text-display: clamp(2.25rem, 1.75rem + 2.6vw, 3.75rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.035em;
+  --text-h1: clamp(2.25rem, 1.8rem + 1.8vw, 3rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: clamp(1.875rem, 1.6rem + 1.1vw, 2.25rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.35;
+  --text-h3--letter-spacing: -0.015em;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.65;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.5;
+
+  /* Spacing — Tailwind's 4px grid, plus a fluid vertical rhythm for sections */
+  --spacing-section: clamp(5rem, 4rem + 4vw, 7rem);
+
+  /* Radii */
+  --radius-control: 0.75rem;  /* inputs, chips */
+  --radius-card: 1rem;        /* cards, panels */
+  --radius-panel: 1.5rem;     /* large feature panels */
+
+  /* Layout */
+  --container-content: 72rem;
+  --container-prose: 42rem;   /* ~70 characters per line */
+}
+
+/* Accessible focus indicator everywhere */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 * {
@@ -153,53 +202,17 @@ body {
 }
 
 /* ============================================================
-   GRADIENT & GLOW SYSTEM
+   HOVER BORDER
    ============================================================ */
-
-.gradient-text {
-  background: linear-gradient(120deg, var(--foreground) 30%, var(--accent) 70%, var(--cyan) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.gradient-text-brand {
-  background: linear-gradient(100deg, var(--purple), var(--blue), var(--pink), var(--purple));
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: gradient-shift 8s ease infinite;
-}
-
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
 
 .glow-border {
   position: relative;
   border: 1px solid var(--glass-border);
+  transition: border-color var(--duration-base) ease;
 }
 
-.glow-border::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(120deg, var(--purple), var(--blue), var(--pink));
-  opacity: 0;
-  transition: opacity var(--duration-card) var(--ease-premium);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-.glow-border:hover::before {
-  opacity: 1;
+.glow-border:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 /* ============================================================
@@ -219,7 +232,7 @@ body {
   backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
   box-shadow: var(--shadow-card);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
 }
 
 /* ============================================================
@@ -234,23 +247,8 @@ body {
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
 }
 
-.grid-backdrop-animated {
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, black 30%, transparent 90%);
-  animation: grid-drift 40s linear infinite;
-}
-
-@keyframes grid-drift {
-  from { background-position: 0 0; }
-  to { background-position: 64px 64px; }
-}
-
 .noise-fade {
-  background: radial-gradient(circle at 20% 20%, var(--accent-soft) 0%, transparent 45%),
-    radial-gradient(circle at 80% 0%, color-mix(in srgb, var(--cyan) 12%, transparent) 0%, transparent 40%);
+  background: radial-gradient(circle at 20% 20%, var(--accent-soft) 0%, transparent 45%);
 }
 
 .ambient-glow {
@@ -260,54 +258,15 @@ body {
   pointer-events: none;
 }
 
-@keyframes float-slow {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(0, -18px, 0) rotate(3deg); }
+/* Entrance animation that needs no JavaScript: content is painted
+   immediately and fades up, so it never waits for hydration. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
 
-@keyframes float-slower {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(14px, -12px, 0) rotate(-4deg); }
-}
-
-.animate-float {
-  animation: float-slow 7s ease-in-out infinite;
-}
-
-.animate-float-slower {
-  animation: float-slower 9s ease-in-out infinite;
-}
-
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3.5s ease-in-out infinite;
-}
-
-/* ============================================================
-   MARQUEE
-   ============================================================ */
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  animation: marquee 24s linear infinite;
-}
-
-.scrollbar-thin::-webkit-scrollbar {
-  height: 6px;
-  width: 6px;
-}
-
-.scrollbar-thin::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 999px;
+.animate-rise-in {
+  animation: rise-in 500ms var(--ease-premium) both;
 }
 
 /* ============================================================

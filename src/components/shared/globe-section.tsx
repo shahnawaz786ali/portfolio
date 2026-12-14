@@ -15,7 +15,7 @@ export function GlobeSection() {
         </AnimatedSection>
         <AnimatedSection delay={0.1} className="mt-6 max-w-xl">
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Building <span className="gradient-text-brand">Technology Without Boundaries</span>
+            Building <span className="text-accent">Technology Without Boundaries</span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted">
             Remote-first, cloud-native, and built to reach production wherever it needs to

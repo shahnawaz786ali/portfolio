@@ -24,7 +24,7 @@ export default function BlogPage() {
         description="Practical notes from building and deploying real software — Django, REST APIs, PostgreSQL, Celery, Docker, and the React/Next.js frontend layer."
       />
 
-      <section className="py-20 sm:py-28">
+      <section className="py-section">
         <Container>
           <AnimatedStagger className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (

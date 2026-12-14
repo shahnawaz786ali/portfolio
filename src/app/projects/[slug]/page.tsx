@@ -8,6 +8,7 @@ import { CTAButton } from "@/components/ui/cta-button";
 import { Badge } from "@/components/ui/badge";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ProjectScreenshot } from "@/components/projects/project-screenshot";
+import { ProjectResults } from "@/components/projects/project-results";
 import { ProjectCard } from "@/components/projects/project-card";
 import { FinalCTA } from "@/components/shared/final-cta";
 import { AnimatedSection, AnimatedStagger } from "@/components/shared/animated-section";
@@ -114,7 +115,7 @@ export default async function ProjectDetailPage({
           </div>
 
           {project.coverImage ? (
-            <div className="glow-border relative mt-12 aspect-video w-full overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-card)]">
+            <div className="glow-border relative mt-12 aspect-video w-full overflow-hidden rounded-2xl border border-border shadow-card">
               <Image
                 src={project.coverImage}
                 alt={`${project.title} preview`}
@@ -140,6 +141,12 @@ export default async function ProjectDetailPage({
               <AnimatedSection>
                 <h2 className="text-xl font-semibold">The Solution</h2>
                 <p className="mt-4 text-base leading-relaxed text-muted">{project.solution}</p>
+              </AnimatedSection>
+
+              <AnimatedSection>
+                <h2 className="text-xl font-semibold">Results</h2>
+                <ProjectResults results={project.results} className="mt-5" />
+                <p className="mt-4 text-base leading-relaxed text-muted">{project.outcome}</p>
               </AnimatedSection>
 
               <AnimatedSection>
@@ -182,10 +189,6 @@ export default async function ProjectDetailPage({
                 </div>
               </AnimatedSection>
 
-              <AnimatedSection>
-                <h2 className="text-xl font-semibold">Outcome</h2>
-                <p className="mt-4 text-base leading-relaxed text-muted">{project.outcome}</p>
-              </AnimatedSection>
             </div>
 
             <div className="space-y-8">
@@ -215,7 +218,7 @@ export default async function ProjectDetailPage({
       </section>
 
       {related.length > 0 ? (
-        <section className="border-t border-border py-20 sm:py-28">
+        <section className="border-t border-border py-section">
           <Container>
             <SectionHeading eyebrow="Explore More" title="Related Projects" />
             <AnimatedStagger className="mt-10 grid gap-6 md:grid-cols-2">

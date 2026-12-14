@@ -66,7 +66,7 @@ function TechCard({
           ease: "easeInOut",
           delay: card.delay,
         }}
-        className="glass rounded-xl px-3.5 py-2 text-xs font-medium text-foreground shadow-[var(--shadow-card)]"
+        className="glass rounded-xl px-3.5 py-2 text-xs font-medium text-foreground shadow-card"
       >
         {card.label}
       </motion.div>

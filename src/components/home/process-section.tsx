@@ -4,7 +4,7 @@ import { ProcessSteps } from "@/components/shared/process-steps";
 
 export function ProcessSection() {
   return (
-    <section className="py-20 sm:py-28">
+    <section className="py-section">
       <Container>
         <SectionHeading
           eyebrow="How I Work"

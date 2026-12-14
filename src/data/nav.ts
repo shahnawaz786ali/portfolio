@@ -1,7 +1,16 @@
 import { NavLink, SocialLink } from "@/types";
 import { siteConfig } from "@/lib/site";
 
+// Main navigation — kept short so the "Book a call" button stays the focus.
 export const navLinks: NavLink[] = [
+  { label: "Work", href: "/projects" },
+  { label: "Services", href: "/services" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
+// Footer navigation — the full site map.
+export const footerLinks: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },

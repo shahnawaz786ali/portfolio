@@ -13,33 +13,21 @@ const iconMap: Record<string, LucideIcon> = {
   Cloud,
 };
 
-const gradients = [
-  "from-purple to-blue",
-  "from-blue to-cyan",
-  "from-pink to-purple",
-  "from-cyan to-blue",
-  "from-purple to-pink",
-  "from-blue to-purple",
-];
-
 export function ServiceCard({
   service,
-  index = 0,
   showCTA = false,
 }: {
   service: Service;
-  index?: number;
   showCTA?: boolean;
 }) {
   const Icon = iconMap[service.icon] ?? Layers;
-  const gradient = gradients[index % gradients.length];
 
   return (
     <AnimatedStaggerItem className="h-full">
       <TiltCard className="glow-border glass-panel h-full" tiltAmount={5}>
         <div className="group flex h-full flex-col p-6 sm:p-7">
           <div
-            className={`flex size-11 items-center justify-center rounded-xl bg-gradient-to-br ${gradient} text-white shadow-[var(--shadow-card)] transition-transform duration-500 group-hover:rotate-[18deg] group-hover:scale-110`}
+            className="flex size-11 items-center justify-center rounded-xl bg-accent-soft text-accent"
           >
             <Icon className="size-5" />
           </div>

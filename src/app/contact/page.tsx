@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Clock, Phone } from "lucide-react";
+import { Mail, Clock, Phone, MessageCircle, CalendarDays } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
 import { ContactForm } from "@/components/contact/contact-form";
@@ -9,11 +9,19 @@ import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Have an idea, existing application, or technical challenge? Get in touch to discuss how I can help — web applications, SaaS platforms, backend/API development, or deployment.",
+    "Tell me about your project or message me on WhatsApp. I build web apps, SaaS platforms and APIs for businesses, and I reply within 24 hours.",
   alternates: { canonical: "/contact" },
 };
 
+// The booking card only appears once bookingUrl points at a real scheduler;
+// while it is "/contact" it would link to this same page.
+const bookingCard = siteConfig.bookingUrl.startsWith("http")
+  ? [{ icon: CalendarDays, label: "Book a free call", value: "Pick a time that suits you", href: siteConfig.bookingUrl }]
+  : [];
+
 const infoCards = [
+  ...bookingCard,
+  { icon: MessageCircle, label: "WhatsApp", value: siteConfig.phone, href: siteConfig.whatsappUrl },
   { icon: Mail, label: "Email", value: siteConfig.email, href: `mailto:${siteConfig.email}` },
   {
     icon: Phone,
@@ -21,8 +29,7 @@ const infoCards = [
     value: siteConfig.phone,
     href: `tel:${siteConfig.phone.replace(/\s+/g, "")}`,
   },
-  { icon: Clock, label: "Response Time", value: "Usually within 1–2 business days" },
-  { icon: MapPin, label: "Availability", value: "Open to remote freelance & full-time roles" },
+  { icon: Clock, label: "Response time", value: `I reply ${siteConfig.responseTime}` },
 ];
 
 export default function ContactPage() {
@@ -30,11 +37,11 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Let's Build Something Great"
-        description="Have an idea, existing application, or technical challenge? Let's discuss how I can help."
+        title="Tell me about your project"
+        description={`Four quick fields, or message me on WhatsApp. I reply ${siteConfig.responseTime}.`}
       />
 
-      <section className="py-20 sm:py-28">
+      <section className="py-section">
         <Container>
           <div className="grid gap-12 lg:grid-cols-5">
             <AnimatedSection className="lg:col-span-3">
@@ -53,6 +60,7 @@ export default function ContactPage() {
                       {card.href ? (
                         <a
                           href={card.href}
+                          {...(card.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                           className="text-sm text-muted transition-colors hover:text-accent"
                         >
                           {card.value}

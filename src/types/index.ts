@@ -16,6 +16,14 @@ export interface ProjectFeature {
   description: string;
 }
 
+export interface ProjectResult {
+  /** The headline figure, e.g. "40%", "1,200+" or "Grades 1–12". */
+  value: string;
+  label: string;
+  /** Awaiting a real, measured figure. Shown in development only, never in production. */
+  placeholder?: boolean;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -32,6 +40,7 @@ export interface Project {
   architecture: string;
   challenges: { title: string; description: string }[];
   outcome: string;
+  results: ProjectResult[];
   screenshots: { caption: string; src?: string }[];
   coverImage?: string;
   featured: boolean;
@@ -80,8 +89,17 @@ export interface BlogPost {
 export interface ContactFormData {
   name: string;
   email: string;
-  company?: string;
   projectType: string;
-  budget?: string;
   message: string;
+}
+
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+  /** Optional photo path under /public, e.g. "/Image/clients/jane.jpg". Initials are shown otherwise. */
+  avatar?: string;
+  /** Optional: link the quote to the case study it's about. */
+  projectSlug?: string;
 }

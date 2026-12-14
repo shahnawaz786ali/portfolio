@@ -1,8 +1,6 @@
 import { Check, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { AnimatedSection } from "@/components/shared/animated-section";
-import { JourneyTimeline } from "@/components/shared/journey-timeline";
 import { ProfileCard } from "@/components/shared/profile-card";
 import Link from "next/link";
 
@@ -21,7 +19,7 @@ const highlights = [
 
 export function AboutPreview() {
   return (
-    <section className="py-20 sm:py-28">
+    <section className="py-section">
       <Container>
         <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
           <AnimatedSection>
@@ -33,19 +31,12 @@ export function AboutPreview() {
               About Me
             </span>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              More Than <span className="gradient-text-brand">Just Code</span>
+              More Than <span className="text-accent">Just Code</span>
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted">
-              I&apos;m a Full-Stack Software Developer with 6+ years of experience building
-              scalable, high-performance web applications. My expertise spans backend
-              architecture with Python and Django, REST APIs, PostgreSQL, asynchronous
-              systems using Celery and Redis, and modern frontend development with React and
-              Next.js.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-muted">
-              Before focusing fully on software development, I spent 2 years in technical
-              education, teaching Coding, Robotics, Artificial Intelligence, and STEM to
-              students across schools and colleges.
+              I&apos;m a freelance full-stack developer with 8+ years of experience. When you
+              hire me, one person owns your project end to end: the database, the Django
+              backend and APIs, the React or Next.js frontend, and the server it runs on.
             </p>
 
             <AnimatedSection delay={0.1}>
@@ -68,13 +59,6 @@ export function AboutPreview() {
             </Link>
           </div>
         </div>
-
-        <AnimatedSection delay={0.15} className="mt-20">
-          <SectionHeading eyebrow="Journey" title="A Path Shaped by Teaching, Then Engineering" align="center" className="mx-auto" />
-          <div className="mt-12">
-            <JourneyTimeline />
-          </div>
-        </AnimatedSection>
       </Container>
     </section>
   );

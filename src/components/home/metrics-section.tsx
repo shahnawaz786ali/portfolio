@@ -1,39 +1,27 @@
-"use client";
-
-import { Code2, GraduationCap, Layers, Workflow } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { AnimatedSection } from "@/components/shared/animated-section";
-import { CountUp } from "@/components/shared/count-up";
+import { siteConfig } from "@/lib/site";
 
+// Only verifiable numbers. Industries come from the case studies:
+// education (LMS, robotics platform, STEM-education workspace),
+// structural engineering (steel detailing portal) and global mobility (corporate site).
 const metrics = [
-  { icon: Code2, value: 6, suffix: "+ Years", label: "Software Development" },
-  { icon: GraduationCap, value: 2, suffix: " Years", label: "Technical Education & STEM" },
-  { icon: Layers, value: null, display: "Full Stack", label: "Backend to Deployment" },
-  { icon: Workflow, value: null, display: "End-to-End", label: "Product Development" },
+  { value: siteConfig.yearsExperience, label: "Years building production software" },
+  { value: siteConfig.productsDelivered, label: "Products delivered to clients" },
+  { value: "3+", label: "Industries: education, engineering, global mobility" },
 ];
 
 export function MetricsSection() {
   return (
-    <section className="relative py-8 sm:py-12">
+    <section aria-label="At a glance" className="pb-4">
       <Container>
-        <AnimatedSection className="glass-panel grid grid-cols-2 gap-y-10 px-6 py-10 sm:px-10 md:grid-cols-4 md:divide-x md:divide-border">
+        <dl className="grid divide-y divide-border rounded-card border border-border bg-surface sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {metrics.map((metric) => (
-            <div
-              key={metric.label}
-              className="group flex flex-col items-center px-2 text-center transition-transform duration-300 hover:-translate-y-1 md:px-6"
-            >
-              <metric.icon className="mb-3 size-5 text-accent transition-transform duration-300 group-hover:scale-110" />
-              <p className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                {metric.value !== null ? (
-                  <CountUp value={metric.value} suffix={metric.suffix} />
-                ) : (
-                  metric.display
-                )}
-              </p>
-              <p className="mt-1.5 text-sm text-muted">{metric.label}</p>
+            <div key={metric.label} className="flex flex-col-reverse justify-end gap-1 px-6 py-6 sm:px-8">
+              <dt className="text-small text-muted">{metric.label}</dt>
+              <dd className="text-h2 font-semibold">{metric.value}</dd>
             </div>
           ))}
-        </AnimatedSection>
+        </dl>
       </Container>
     </section>
   );

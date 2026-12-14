@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { navLinks, socialLinks } from "@/data/nav";
+import { footerLinks, socialLinks } from "@/data/nav";
 import { siteConfig } from "@/lib/site";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons";
 
@@ -11,14 +11,14 @@ export function Footer() {
   return (
     <footer className="border-t border-border">
       <Container className="py-14">
-        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-sm">
             <Link href="/" className="text-base font-semibold tracking-tight">
               Shahnawaz Ali
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              {siteConfig.headline} Senior Full-Stack Software Developer specializing in
-              Django, React, and Next.js.
+              Freelance full-stack developer. I build custom web apps, internal tools and
+              APIs for businesses, with Django, React and Next.js.
             </p>
             <div className="mt-5 flex items-center gap-3">
               {socialLinks.map((link) => {
@@ -43,7 +43,7 @@ export function Footer() {
             <div>
               <h3 className="text-sm font-medium">Navigate</h3>
               <ul className="mt-4 space-y-2.5">
-                {navLinks.map((link) => (
+                {footerLinks.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
@@ -68,11 +68,6 @@ export function Footer() {
                     Services
                   </Link>
                 </li>
-                <li>
-                  <Link href="/resume" className="text-sm text-muted hover:text-foreground">
-                    Resume
-                  </Link>
-                </li>
               </ul>
             </div>
             <div>
@@ -83,7 +78,9 @@ export function Footer() {
                     href={`mailto:${siteConfig.email}`}
                     className="text-sm text-muted hover:text-foreground"
                   >
-                    {siteConfig.email}
+                    {/* Allow the address to wrap only after the "@" on narrow columns */}
+                    {siteConfig.email.split("@")[0]}@<wbr />
+                    {siteConfig.email.split("@")[1]}
                   </a>
                 </li>
                 <li>

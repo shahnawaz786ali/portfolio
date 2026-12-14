@@ -1,10 +1,10 @@
 import { AnimatedStagger, AnimatedStaggerItem } from "@/components/shared/animated-section";
 
 const journey = [
-  { title: "Technical Education", detail: "Coding • Robotics • AI" },
   { title: "Software Development", detail: "Python • Django • APIs" },
   { title: "Full-Stack Development", detail: "React • Next.js • PostgreSQL" },
   { title: "Production & DevOps", detail: "Docker • Nginx • DigitalOcean" },
+  { title: "Client Product Delivery", detail: "SaaS • Business Platforms" },
 ];
 
 export function JourneyTimeline() {
@@ -12,8 +12,8 @@ export function JourneyTimeline() {
     <AnimatedStagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {journey.map((stage, i) => (
         <AnimatedStaggerItem key={stage.title} className="relative">
-          <div className="glow-border glass-panel h-full p-6 transition-transform duration-300 hover:-translate-y-1">
-            <span className="gradient-text-brand font-mono text-xs font-semibold">0{i + 1}</span>
+          <div className="glow-border glass-panel h-full p-6 transition-transform duration-200 hover:-translate-y-1">
+            <span className="text-accent font-mono text-xs font-semibold">0{i + 1}</span>
             <p className="mt-3 text-base font-semibold">{stage.title}</p>
             <p className="mt-1.5 text-sm text-muted">{stage.detail}</p>
           </div>

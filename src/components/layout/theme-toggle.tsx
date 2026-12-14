@@ -15,7 +15,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   }, []);
 
   if (!mounted) {
-    return <div className={cn("size-9 rounded-full", className)} aria-hidden />;
+    return <div className={cn("size-11 rounded-full", className)} aria-hidden />;
   }
 
   const isDark = resolvedTheme === "dark";
@@ -26,7 +26,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className={cn(
-        "flex size-9 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors hover:bg-surface-hover",
+        "flex size-11 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors duration-150 hover:bg-surface-hover",
         className
       )}
     >

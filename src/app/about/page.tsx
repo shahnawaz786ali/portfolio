@@ -14,7 +14,7 @@ import { skillCategories } from "@/data/skills";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Md Shahnawaz Ali — Senior Full-Stack Software Developer with 6+ years of experience building scalable web applications, backend systems, and business platforms.",
+    "Md Shahnawaz Ali is a freelance full-stack developer with 8+ years of experience building web apps, internal tools and APIs for businesses.",
   alternates: { canonical: "/about" },
 };
 
@@ -36,11 +36,11 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About"
-        title="More Than Just a Developer"
-        description="A full-stack developer's job doesn't end at writing code — it starts with understanding the problem and ends with a product running reliably in production."
+        title="One developer, from first call to production"
+        description="I start by understanding the business problem, and I'm done when the product is running reliably in production."
       />
 
-      <section className="py-20 sm:py-28">
+      <section className="py-section">
         <Container>
           <AnimatedSection className="mb-20">
             <ProfileCard />
@@ -51,7 +51,7 @@ export default function AboutPage() {
               <h2 className="text-2xl font-semibold tracking-tight">My Background</h2>
               <div className="mt-5 space-y-4 text-base leading-relaxed text-muted">
                 <p>
-                  I&apos;m a Full-Stack Software Developer with 6+ years of experience building
+                  I&apos;m a Full-Stack Software Developer with 8+ years of experience building
                   scalable web applications, backend systems, REST APIs, and business platforms.
                   I&apos;ve worked across the complete software development lifecycle — system
                   architecture, backend development, frontend development, database design,
@@ -63,14 +63,6 @@ export default function AboutPage() {
                   processing. On the frontend, I build with React and Next.js — and I take
                   applications the rest of the way, deploying and maintaining them on Linux
                   servers with Docker, Nginx, and Gunicorn.
-                </p>
-                <p>
-                  Before focusing fully on software development, I spent two years in technical
-                  education and STEM training, teaching Coding, Robotics, and Artificial
-                  Intelligence to students in schools and colleges. That experience shaped how I
-                  approach engineering today — breaking complex systems into clear, teachable
-                  pieces, and communicating technical decisions in a way that non-technical
-                  stakeholders can actually follow.
                 </p>
                 <p>
                   What I bring to a project isn&apos;t just code in one part of the stack — it&apos;s
@@ -99,12 +91,12 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="border-t border-border py-20 sm:py-28">
+      <section className="border-t border-border py-section">
         <Container>
           <SectionHeading
             eyebrow="Journey"
-            title="From STEM Education to Production Software"
-            description="A path shaped by teaching first, then engineering — each stage building on the last."
+            title="From Backend Code to Production Software"
+            description="Each stage building on the last — from backend foundations to owning complete client products."
           />
           <div className="mt-12">
             <JourneyTimeline />
@@ -114,7 +106,7 @@ export default function AboutPage() {
 
       <GlobeSection />
 
-      <section className="py-20 sm:py-28">
+      <section className="py-section">
         <Container>
           <SectionHeading
             eyebrow="Skills"
@@ -122,8 +114,8 @@ export default function AboutPage() {
             description="A stack chosen for building and running real production software, not just demos."
           />
           <AnimatedStagger className="mt-12 grid gap-6 lg:grid-cols-3">
-            {skillCategories.map((category) => (
-              <SkillCategoryCard key={category.category} category={category} />
+            {skillCategories.map((category, i) => (
+              <SkillCategoryCard key={category.category} category={category} index={i} />
             ))}
           </AnimatedStagger>
         </Container>

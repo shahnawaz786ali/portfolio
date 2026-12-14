@@ -11,7 +11,7 @@ import { services } from "@/data/services";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Full-stack web development, Django & REST API development, SaaS platforms, React & Next.js development, background processing, and deployment & infrastructure services.",
+    "Freelance services for businesses: custom web apps, SaaS platforms, Django REST APIs, React and Next.js frontends, and production deployment.",
   alternates: { canonical: "/services" },
 };
 
@@ -24,17 +24,17 @@ export default function ServicesPage() {
         description="From a single Django API to a fully deployed, production-grade platform — here's how I can support your product."
       />
 
-      <section className="py-20 sm:py-28">
+      <section className="py-section">
         <Container>
           <AnimatedStagger className="grid gap-6 md:grid-cols-2">
-            {services.map((service, i) => (
-              <ServiceCard key={service.slug} service={service} index={i} showCTA />
+            {services.map((service) => (
+              <ServiceCard key={service.slug} service={service} showCTA />
             ))}
           </AnimatedStagger>
         </Container>
       </section>
 
-      <section className="border-t border-border py-20 sm:py-28">
+      <section className="border-t border-border py-section">
         <Container>
           <SectionHeading
             eyebrow="Process"
